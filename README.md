@@ -1,3 +1,215 @@
+# Solar RS485 → MQTT Bridge (Raspberry Pi - Ooycyoo MPPT solar charge controllers)
+
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi-green)
+![MQTT](https://img.shields.io/badge/MQTT-supported-orange)
+![License](https://img.shields.io/badge/License-MIT-lightgrey)
+
+A production-ready, Python service that passively reads RS485 telemetry from Ooycyoo MPPT solar charge controllers and decodes undocumented frames and publishes clean, structured data to MQTT.
+
+---
+
+## What This Does
+
+- Sniffs RS485 traffic **without interfering** with the controller
+- Decodes a **reverse-engineered binary protocol**
+- Publishes telemetry to MQTT for:
+  - Node-RED
+  - Home Assistant
+  - Grafana / InfluxDB
+- Filters bad data and stabilizes noisy hardware
+
+---
+
+## Architecture
+
+```text
+      Solar Panels
+           │
+   ┌───────────────┐
+   │ MPPT Controller│
+   └──────┬────────┘
+          │ RS485
+          │
+     ┌────▼────┐
+     │ LCD Panel│
+     └────┬────┘
+          │ (parallel tap)
+          │
+     ┌────▼────────────┐
+     │ USB RS485 Adapter│
+     └────┬────────────┘
+          │
+     ┌────▼────────────┐
+     │ Raspberry Pi     │
+     │ Python Script    │
+     └────┬────────────┘
+          │ MQTT
+          ▼
+   Node-RED / Home Assistant / Grafana
+```
+
+---
+
+## Features
+
+- Passive RS485 monitoring (no risk to controller)
+- Reverse-engineered 24-byte frame decoding
+- MQTT JSON + per-field topics
+- Charging stage detection (bulk / absorption / float / idle)
+- Daily energy tracking + reset
+- Noise handling:
+  - Delta rejection
+  - Last-good-value hold
+  - Idle suppression
+- Night detection (no RS485 activity)
+
+---
+
+## MQTT Output
+
+### Base Topic
+```
+solar/controller
+```
+
+### Example Payload
+```json
+{
+  "pv_voltage": 19.7,
+  "battery_voltage": 14.4,
+  "battery_current": 4.2,
+  "charge_power_w": 60.4,
+  "pv_power_est_w": 82.7,
+  "charging_stage": "absorption",
+  "battery_pct": 95,
+  "daily_energy_kwh": 1.23,
+  "status": "active"
+}
+```
+
+---
+
+## Wiring (Critical)
+
+You must buy the LCD display screen (OOYCYOO MPPT 30A 40A 60A 80A 100A solar charge controller display, high-definition LCD multi-function button display) as you need it to have a data stream sent over the RS-485 port. You then need to **tap** the Green and Blue wires on the interconnecting ethernet cable, and hook up those 2 wires to an RS-485 to USB converter.
+
+```text
+Controller ───┬── LCD
+              └── RS485 Adapter
+```
+
+### Wire Mapping
+
+| Wire | RS485 |
+|------|------|
+| Green | A (D+) |
+| Blue  | B (D-) |
+
+### Rules
+
+- DO NOT cut cable
+- DO NOT connect to 12V
+- DO NOT wire in series
+- Swap A/B if no data
+
+---
+
+## Installation/Setup
+
+```bash
+sudo apt update
+sudo apt install python3-venv -y
+
+python3 -m venv ~/solar-env
+source ~/solar-env/bin/activate
+
+pip install pyserial paho-mqtt
+```
+After downloading the python script file, make sure to update your MQTT Host IP, RS485 adapter serial port, solar system voltage and battery type as commented in the script.
+
+---
+
+## Run
+
+```bash
+python solar_rs485_mqtt.py
+```
+
+---
+
+## Run as Service
+
+```bash
+sudo nano /etc/systemd/system/solar-rs485.service
+```
+
+```ini
+[Unit]
+Description=Solar RS485 MQTT Bridge
+After=network.target
+
+[Service]
+ExecStart=/home/pi/solar-env/bin/python /home/pi/solar_rs485_mqtt.py
+WorkingDirectory=/home/pi
+Restart=always
+User=pi
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl daemon-reexec
+sudo systemctl enable solar-rs485.service
+sudo systemctl start solar-rs485.service
+```
+
+---
+
+## Debugging
+
+```bash
+journalctl -u solar-rs485.service -f
+ls /dev/ttyUSB*
+```
+
+---
+
+## Protocol Summary
+
+- Frame length: 24 bytes
+- PV voltage, battery current, battery voltage, temperature, energy
+- Status flags + checksum
+- Single repeating frame type
+
+---
+
+## Limitations
+
+- No PV current available
+- PV watts are estimated
+- No load-side telemetry
+
+---
+
+## Dashboard Example (Node-RED)
+
+<img width="1572" height="604" alt="Node-Red Solar Controller Readout Flow" src="https://github.com/user-attachments/assets/80764ddd-72e2-4a8e-a29b-93b08458d6a7" />
+
+---
+
+## Credits
+
+- Reverse engineering work inspired by pv-mon project
+- Community experimentation with low-cost MPPT controllers
+
+---
+
+## License
+
+MIT
+
 # Monitor Photovoltaic (PV) System with LiFePO4 Batteries
 
 Measure:
