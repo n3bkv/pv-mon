@@ -1,214 +1,67 @@
-# Solar RS485 → MQTT Bridge (Raspberry Pi - Ooycyoo MPPT solar charge controllers)
+# PV-Mon: OOYCYOO RS485 to MQTT bridge
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![Platform](https://img.shields.io/badge/Platform-Raspberry%20Pi-green)
-![MQTT](https://img.shields.io/badge/MQTT-supported-orange)
-![License](https://img.shields.io/badge/License-MIT-lightgrey)
+**v2 development preview** | Python 3.9+ | Raspberry Pi/Linux | MIT
 
-A production-ready, Python service that passively reads RS485 telemetry from Ooycyoo MPPT solar charge controllers and decodes undocumented frames and publishes clean, structured data to MQTT.
+Passive monitoring of the LCD/controller RS485 bus. No serial writes. The 32-byte parser replaces the previous 24-byte assumption and validates every frame. Tested original installation: 12 V LiFePO4 only. Other system voltages and battery chemistries are not yet validated.
 
----
+- Distinguishes empty frames from actual nighttime telemetry.
+- Publishes aggregate JSON, legacy leaf topics, availability and freshness.
+- Tracks daily counter increments, charge Ah/Wh, peak power and voltage extrema in SQLite.
+- Retains raw captures for seven calendar days when enabled.
+- Recovers from serial and MQTT disconnections.
 
-## What This Does
+See [protocol documentation](docs/OOYCYOO_PROTOCOL.md) for offsets, observed examples and unresolved fields.
 
-- Sniffs RS485 traffic **without interfering** with the controller
-- Decodes a **reverse-engineered binary protocol**
-- Publishes telemetry to MQTT for:
-  - Node-RED
-  - Home Assistant
-  - Grafana / InfluxDB
-- Filters bad data and stabilizes noisy hardware
+## Hardware
 
----
+The matching OOYCYOO LCD display must be connected to generate the observed traffic. Passively tap the RS485 pair in parallel using an appropriate USB-RS485 adapter. In the tested cable the green wire was A and blue was B; verify the pinout on your particular cable before connecting. Do not connect power pins to the adapter or insert the adapter in series. Use appropriate isolation and avoid adding bus termination unnecessarily. Never transmit commands.
 
-## Architecture
-
-```text
-      Solar Panels
-           │
-   ┌───────────────┐
-   │ MPPT Controller│
-   └──────┬────────┘
-          │ RS485
-          │
-     ┌────▼────┐
-     │ LCD Panel│
-     └────┬────┘
-          │ (parallel tap)
-          │
-     ┌────▼────────────┐
-     │ USB RS485 Adapter│
-     └────┬────────────┘
-          │
-     ┌────▼────────────┐
-     │ Raspberry Pi     │
-     │ Python Script    │
-     └────┬────────────┘
-          │ MQTT
-          ▼
-   Node-RED / Home Assistant / Grafana
-```
-
----
-
-## Features
-
-- Passive RS485 monitoring (no risk to controller)
-- Reverse-engineered 24-byte frame decoding
-- MQTT JSON + per-field topics
-- Charging stage detection (bulk / absorption / float / idle)
-- Daily energy tracking + reset
-- Noise handling:
-  - Delta rejection
-  - Last-good-value hold
-  - Idle suppression
-- Night detection (no RS485 activity)
-
----
-
-## MQTT Output
-
-### Base Topic
-```
-solar/controller
-```
-
-### Example Payload
-```json
-{
-  "pv_voltage": 19.7,
-  "battery_voltage": 14.4,
-  "battery_current": 4.2,
-  "charge_power_w": 60.4,
-  "pv_power_est_w": 82.7,
-  "charging_stage": "absorption",
-  "battery_pct": 95,
-  "daily_energy_kwh": 1.23,
-  "status": "active"
-}
-```
-
----
-
-## Wiring (Critical)
-
-You must buy the LCD display screen (OOYCYOO MPPT 30A 40A 60A 80A 100A solar charge controller display, high-definition LCD multi-function button display) as you need it to have a data stream sent over the RS-485 port. You then need to **tap** the Green and Blue wires on the interconnecting ethernet cable, and hook up those 2 wires to an RS-485 to USB converter.
-
-```text
-Controller ───┬── LCD
-              └── RS485 Adapter
-```
-
-### Wire Mapping
-
-| Wire | RS485 |
-|------|------|
-| Green | A (D+) |
-| Blue  | B (D-) |
-
-### Rules
-
-- DO NOT cut cable
-- DO NOT connect to 12V
-- DO NOT wire in series
-- Swap A/B if no data
-
----
-
-## Installation/Setup
+## Installation
 
 ```bash
-sudo apt update
-sudo apt install python3-venv -y
-
-python3 -m venv ~/solar-env
-source ~/solar-env/bin/activate
-
-pip install pyserial paho-mqtt
+git clone https://github.com/n3bkv/pv-mon.git
+cd pv-mon
+git switch feature/ooycyoo-v2
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
-After downloading the python script file, make sure to update your MQTT Host IP, RS485 adapter serial port, solar system voltage and battery type as commented in the script.
 
----
-
-## Run
+Ensure the service user has permission to read the serial device (typically via dialout). Configure the environment before running:
 
 ```bash
+export SOLAR_SERIAL_PORT=/dev/ttyUSB0
+export SOLAR_MQTT_HOST=localhost
+export SOLAR_TOPIC=solar/controller
+export SOLAR_TIMEZONE=UTC
+export SOLAR_STATE_DIR="$HOME/solar_v2"
 python solar_rs485_mqtt.py
 ```
 
----
+Optional variables: SOLAR_MQTT_PORT (1883), SOLAR_MQTT_CLIENT_ID (unique per instance), SOLAR_MQTT_USERNAME, SOLAR_MQTT_PASSWORD, SOLAR_AGG_SECONDS (5), SOLAR_LEAF_SECONDS (15), SOLAR_CAPTURE (1; set 0 to disable raw capture). MQTT is plain TCP; use a trusted network. Do not commit credentials. Set a local IANA timezone before starting a new stats database.
 
-## Run as Service
+## Migration
 
-```bash
-sudo nano /etc/systemd/system/solar-rs485.service
-```
+Back up the existing bridge, service configuration and database. Stop the previous serial reader and any capture/restart jobs before testing. Deploy the whole checkout, not just the root script, because it imports the new driver and statistics module. Preserve the existing MQTT topic by setting SOLAR_TOPIC explicitly. For existing systemd deployments, point ExecStart to the Python interpreter and absolute path of the new checkout. Run as the existing unprivileged service user. Do not run the legacy and v2 bridges against the same serial port or MQTT topic simultaneously. Retain the previous checkout for rollback.
 
-```ini
-[Unit]
-Description=Solar RS485 MQTT Bridge
-After=network.target
+## MQTT compatibility
 
-[Service]
-ExecStart=/home/pi/solar-env/bin/python /home/pi/solar_rs485_mqtt.py
-WorkingDirectory=/home/pi
-Restart=always
-User=pi
+Aggregate JSON is retained at the configured base topic; individual scalar leaves update only when data is fresh. Check data_fresh and last_valid_frame_ts before consuming retained data. availability indicates MQTT bridge connectivity, not serial health. status active means fresh telemetry even at night; charging_active is the charging indication. Stale aggregates explicitly indicate data_fresh=0; historical leaves can remain retained.
 
-[Install]
-WantedBy=multi-user.target
-```
+energy_total_kwh preserves the old fixed-field interpretation for compatibility. cumulative_energy_kwh is the inferred hardware counter; daily_energy_kwh is persisted counter increments, not a lifetime meter. Daily and rolling partial flags indicate incomplete coverage. SOC and charging stage are estimates. battery_power_w is battery-side charging power. Legacy PV power and efficiency estimates are explicitly invalid as physical measurements (pv_estimates_valid=0). No PV input current is available.
 
-```bash
-sudo systemctl daemon-reexec
-sudo systemctl enable solar-rs485.service
-sudo systemctl start solar-rs485.service
-```
+The existing node-red-solar.json is a legacy dashboard. Updated portable dashboards and the installer are pending review; do not import Grafana JSON into Node-RED.
+
+## Validation status
+
+The original SC2 v2 deployment package passed offline replay of 17 captures (2,020 frames) and five statistics/parser regression tests. This branch ports that implementation and adds representative-frame tests. The refactored branch requires its own live and CI validation before stable release.
+
+## License and credits
+
+MIT. Based on the upstream PV monitoring project and community reverse engineering of OOYCYOO controllers.
 
 ---
-
-## Debugging
-
-```bash
-journalctl -u solar-rs485.service -f
-ls /dev/ttyUSB*
-```
-
----
-
-## Protocol Summary
-
-- Frame length: 24 bytes
-- PV voltage, battery current, battery voltage, temperature, energy
-- Status flags + checksum
-- Single repeating frame type
-
----
-
-## Limitations
-
-- No PV current available
-- PV watts are estimated
-- No load-side telemetry
-
----
-
-## Dashboard Example (Node-RED)
-
-<img width="1572" height="604" alt="Node-Red Solar Controller Readout Flow" src="https://github.com/user-attachments/assets/80764ddd-72e2-4a8e-a29b-93b08458d6a7" />
-
----
-
-## Credits
-
-- Reverse engineering work inspired by pv-mon project
-- Community experimentation with low-cost MPPT controllers
-
----
-
-## License
-
-MIT
 
 # Monitor Photovoltaic (PV) System with LiFePO4 Batteries
 
