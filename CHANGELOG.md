@@ -1,33 +1,15 @@
-# iot-api-svr
+# Changelog
 
-## 1.0.4
-- improved body data check alos accept 0 as val
+## 2.0.0
 
-## 1.0.3
-- reconnect to InfluxDB
+- Decode complete 32-byte OOYCYOO frames using additive checksum validation.
+- Distinguish empty frames, genuine zero-current readings and stale data.
+- Persist daily energy, Ah, Wh and voltage extrema in SQLite.
+- Retain legacy MQTT fields with explicit caveats on inferred measurements.
+- Include portable read-only Node-RED demo with day, night, stale and live modes.
+- Add integrated Wh, charge Ah, peak power and frame integrity diagnostics.
+- Keep simulation and live chart series and sampling clocks separate.
+- Include anonymized raw capture fixtures and offline regression tests.
 
--------------------------------------------------------------------------------
-
-# bat-mon-firmware
-
-## 0.5.0
-- Temperature sensor DS18B20
-
-## 0.4.0 
-- send battery charge percent 
-
-## 0.3.0 
-- AD with 5x sampling
-- fixes
-
-## 0.2.0 
-- send also total voltage
-
-## 0.1.0 
-- publish ong GitHub
-
-## 0.0.2
-- Do Measurements with 16x Port Multiplexer 74HC4067
-
-## 0.0.1
-- HTTP post to iot-api-svr:1.0.3 working
+The original deployment and Mac demo were tested on live hardware. The final
+ZIP was tested offline after the dashboard enhancements. See TEST_RESULTS.txt.

@@ -1,1344 +1,1009 @@
 [
-    {
-        "id": "314b3b177408adbc",
-        "type": "tab",
-        "label": "Solar MQTT Dashboard",
-        "disabled": false,
-        "info": ""
-    },
-    {
-        "id": "7c7689b471dec9e6",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "PV Voltage",
-        "topic": "solar/controller2/pv_voltage",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 80,
-        "y": 100,
-        "wires": [
-            [
-                "3f23926477c150db",
-                "27685f44ae6e3796",
-                "af231ee8508ef503",
-                "b5edfc06697720f3"
-            ]
-        ]
-    },
-    {
-        "id": "a473423b03794599",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Voltage",
-        "topic": "solar/controller2/battery_voltage",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 100,
-        "y": 220,
-        "wires": [
-            [
-                "2e8c211af0e7d798",
-                "38177219f7a6d091",
-                "20fa066764a0d137"
-            ]
-        ]
-    },
-    {
-        "id": "89cab51e4f97cfb0",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Current",
-        "topic": "solar/controller2/battery_current",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 120,
-        "y": 440,
-        "wires": [
-            [
-                "0f5ec6fe19265908",
-                "fd3fd6d90bc8801e",
-                "78e7471f2b09d5b6"
-            ]
-        ]
-    },
-    {
-        "id": "4c23e48b3ddd86a3",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Percent",
-        "topic": "solar/controller2/battery_pct",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 120,
-        "y": 580,
-        "wires": [
-            [
-                "9334ef7450ba5fc7",
-                "1fca0e43a7347ca4",
-                "d7b3f1bc84b4bb23"
-            ]
-        ]
-    },
-    {
-        "id": "b60d23346d8ad8fa",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Power",
-        "topic": "solar/controller2/battery_power_w",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 110,
-        "y": 700,
-        "wires": [
-            [
-                "f912c1e062d55615",
-                "cf8b488a05735b30",
-                "8b9ac59cc1e7766e"
-            ]
-        ]
-    },
-    {
-        "id": "ed5397392ee4374f",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Controller Temperature",
-        "topic": "solar/controller2/temperature_c",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 140,
-        "y": 860,
-        "wires": [
-            [
-                "f40af731e249cd24"
-            ]
-        ]
-    },
-    {
-        "id": "b0b15ea0533b8f4e",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Solar Active",
-        "topic": "solar/controller2/solar_active",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 120,
-        "y": 960,
-        "wires": [
-            [
-                "e175e6f6cc2ec080"
-            ]
-        ]
-    },
-    {
-        "id": "3f23926477c150db",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "PV Voltage Gauge",
-        "group": "788493884a649b4c",
-        "order": 12,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "PV Voltage",
-        "label": "V",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "50",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "10",
-        "seg2": "15",
-        "diff": false,
-        "className": "",
-        "x": 710,
-        "y": 40,
-        "wires": []
-    },
-    {
-        "id": "2e8c211af0e7d798",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "Battery Voltage Gauge",
-        "group": "788493884a649b4c",
-        "order": 8,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "Battery Voltage",
-        "label": "V",
-        "format": "{{value}}",
-        "min": 10,
-        "max": "15",
-        "colors": [
-            "#ca3838",
-            "#e6e600",
-            "#00b500"
-        ],
-        "seg1": "11.0",
-        "seg2": "12.1",
-        "diff": false,
-        "className": "",
-        "x": 700,
-        "y": 160,
-        "wires": []
-    },
-    {
-        "id": "0f5ec6fe19265908",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "Batt Current Gauge",
-        "group": "788493884a649b4c",
-        "order": 1,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "Batt Current",
-        "label": "A",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "30",
-        "colors": [
-            "#00b500",
-            "#00b500",
-            "#ca3838"
-        ],
-        "seg1": "20",
-        "seg2": "",
-        "diff": false,
-        "className": "",
-        "x": 710,
-        "y": 320,
-        "wires": []
-    },
-    {
-        "id": "9334ef7450ba5fc7",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "Battery Percent Gauge",
-        "group": "788493884a649b4c",
-        "order": 4,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "Battery %",
-        "label": "%",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "100",
-        "colors": [
-            "#ca3838",
-            "#e6e600",
-            "#00b500"
-        ],
-        "seg1": "30",
-        "seg2": "70",
-        "className": "",
-        "x": 700,
-        "y": 460,
-        "wires": []
-    },
-    {
-        "id": "f912c1e062d55615",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "Batt Power Gauge",
-        "group": "788493884a649b4c",
-        "order": 6,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "Batt Power",
-        "label": "W",
-        "format": "{{value}}",
-        "min": 0,
-        "max": "500",
-        "colors": [
-            "#00b500",
-            "#00b500",
-            "#ca3838"
-        ],
-        "seg1": "250",
-        "seg2": "275",
-        "diff": false,
-        "className": "",
-        "x": 670,
-        "y": 620,
-        "wires": []
-    },
-    {
-        "id": "8b3d31de1ea874cb",
-        "type": "ui_gauge",
-        "z": "314b3b177408adbc",
-        "name": "Temperature Gauge",
-        "group": "788493884a649b4c",
-        "order": 10,
-        "width": 3,
-        "height": 3,
-        "gtype": "gage",
-        "title": "Controller Temperature",
-        "label": "°F",
-        "format": "{{value | number:2}}",
-        "min": 0,
-        "max": "120",
-        "colors": [
-            "#00b500",
-            "#e6e600",
-            "#ca3838"
-        ],
-        "seg1": "90",
-        "seg2": "100",
-        "diff": false,
-        "className": "",
-        "x": 650,
-        "y": 760,
-        "wires": []
-    },
-    {
-        "id": "27685f44ae6e3796",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 11,
-        "width": 4,
-        "height": 1,
-        "name": "PV Voltage Text",
-        "label": "PV Voltage",
-        "format": "{{msg.payload}} V",
-        "layout": "row-spread",
-        "className": "",
-        "x": 720,
-        "y": 100,
-        "wires": []
-    },
-    {
-        "id": "38177219f7a6d091",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 2,
-        "width": 4,
-        "height": 1,
-        "name": "Battery Voltage Text",
-        "label": "Battery Voltage",
-        "format": "{{msg.payload}} V",
-        "layout": "row-spread",
-        "className": "",
-        "x": 700,
-        "y": 240,
-        "wires": []
-    },
-    {
-        "id": "fd3fd6d90bc8801e",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 8,
-        "width": 4,
-        "height": 1,
-        "name": "Batt Current Text",
-        "label": "Batt Current",
-        "format": "{{msg.payload}} A",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "#000000",
-        "x": 710,
-        "y": 400,
-        "wires": []
-    },
-    {
-        "id": "1fca0e43a7347ca4",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 6,
-        "width": 4,
-        "height": 1,
-        "name": "Battery Percent Text",
-        "label": "Battery State",
-        "format": "{{msg.payload}} %",
-        "layout": "row-spread",
-        "className": "",
-        "x": 700,
-        "y": 520,
-        "wires": []
-    },
-    {
-        "id": "cf8b488a05735b30",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 9,
-        "width": 4,
-        "height": 1,
-        "name": "Batt Power Text",
-        "label": "Batt Power",
-        "format": "{{msg.payload}} W",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "#000000",
-        "x": 660,
-        "y": 700,
-        "wires": []
-    },
-    {
-        "id": "55b769dbb13f56a9",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 7,
-        "width": 4,
-        "height": 1,
-        "name": "Controller Temp",
-        "label": "Controller Temp",
-        "format": "{{msg.payload | number:1}} °F",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "#000000",
-        "x": 660,
-        "y": 860,
-        "wires": []
-    },
-    {
-        "id": "e175e6f6cc2ec080",
-        "type": "function",
-        "z": "314b3b177408adbc",
-        "name": "Solar Status Text",
-        "func": "let v = Number(msg.payload);\nmsg.payload = v === 1 ? \"Charging / Solar Active\" : \"Night / Idle\";\nreturn msg;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 430,
-        "y": 960,
-        "wires": [
-            [
-                "2e750155ad7eb948"
-            ]
-        ]
-    },
-    {
-        "id": "2e750155ad7eb948",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 18,
-        "width": 8,
-        "height": 1,
-        "name": "Solar Status",
-        "label": "Status",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "className": "",
-        "x": 700,
-        "y": 960,
-        "wires": []
-    },
-    {
-        "id": "7bb82948b6799d46",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "PV Voltage Chart",
-        "group": "2d2d553134001b92",
-        "order": 13,
-        "width": "6",
-        "height": "3",
-        "label": "PV Voltage",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "0",
-        "ymax": "50",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1250,
-        "y": 60,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "39a42c001664a001",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "Battery Voltage Chart",
-        "group": "2d2d553134001b92",
-        "order": 10,
-        "width": "6",
-        "height": "3",
-        "label": "Battery Voltage",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "10",
-        "ymax": "15",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1240,
-        "y": 200,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "24e7e39bc89b6c21",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "Controller Temperature Chart",
-        "group": "2d2d553134001b92",
-        "order": 11,
-        "width": "6",
-        "height": "3",
-        "label": "Controller Temperature",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "0",
-        "ymax": "120",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1260,
-        "y": 780,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "a0705ce63c787411",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "Batt Power",
-        "group": "2d2d553134001b92",
-        "order": 6,
-        "width": "6",
-        "height": "3",
-        "label": "Batt Power",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "0",
-        "ymax": "500",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1210,
-        "y": 640,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "89ce186d904dcfd3",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "Battery Percent",
-        "group": "2d2d553134001b92",
-        "order": 5,
-        "width": "6",
-        "height": "3",
-        "label": "Battery Percent",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "0",
-        "ymax": "100",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1220,
-        "y": 560,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "f40af731e249cd24",
-        "type": "function",
-        "z": "314b3b177408adbc",
-        "name": "convert-to-deg-F",
-        "func": "var degF = (msg.payload * 1.8) + 32\nmsg.payload = degF\nreturn msg;",
-        "outputs": 1,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 370,
-        "y": 860,
-        "wires": [
-            [
-                "8b3d31de1ea874cb",
-                "55b769dbb13f56a9",
-                "f01e9c51a8d79c6b"
-            ]
-        ]
-    },
-    {
-        "id": "af231ee8508ef503",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 960,
-        "y": 60,
-        "wires": [
-            [
-                "7bb82948b6799d46"
-            ]
-        ]
-    },
-    {
-        "id": "20fa066764a0d137",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 960,
-        "y": 200,
-        "wires": [
-            [
-                "39a42c001664a001"
-            ]
-        ]
-    },
-    {
-        "id": "78e7471f2b09d5b6",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 960,
-        "y": 360,
-        "wires": [
-            [
-                "41e42f62a24cade6"
-            ]
-        ]
-    },
-    {
-        "id": "d7b3f1bc84b4bb23",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 960,
-        "y": 560,
-        "wires": [
-            [
-                "89ce186d904dcfd3"
-            ]
-        ]
-    },
-    {
-        "id": "8b9ac59cc1e7766e",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 960,
-        "y": 640,
-        "wires": [
-            [
-                "a0705ce63c787411"
-            ]
-        ]
-    },
-    {
-        "id": "f01e9c51a8d79c6b",
-        "type": "delay",
-        "z": "314b3b177408adbc",
-        "name": "",
-        "pauseType": "rate",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "10",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "allowrate": false,
-        "outputs": 1,
-        "x": 980,
-        "y": 780,
-        "wires": [
-            [
-                "24e7e39bc89b6c21"
-            ]
-        ]
-    },
-    {
-        "id": "c622a6726778dd57",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Voltage Min Day",
-        "topic": "solar/controller2/battery_voltage_min_day",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 170,
-        "y": 1040,
-        "wires": [
-            [
-                "f6883ea3c4b234a6"
-            ]
-        ]
-    },
-    {
-        "id": "f6883ea3c4b234a6",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 3,
-        "width": "4",
-        "height": 1,
-        "name": "Battery Voltage Min Day Text",
-        "label": "Battery V Min Today",
-        "format": "{{msg.payload}} ",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "#000000",
-        "x": 490,
-        "y": 1040,
-        "wires": []
-    },
-    {
-        "id": "918ca5166993b21d",
-        "type": "mqtt in",
-        "z": "314b3b177408adbc",
-        "name": "Battery Voltage Max Day",
-        "topic": "solar/controller2/battery_voltage_max_day",
-        "qos": "0",
-        "datatype": "auto-detect",
-        "broker": "c7dd2839537522c9",
-        "nl": false,
-        "rap": true,
-        "rh": 0,
-        "inputs": 0,
-        "x": 170,
-        "y": 1100,
-        "wires": [
-            [
-                "cd31cb54b91840c1"
-            ]
-        ]
-    },
-    {
-        "id": "cd31cb54b91840c1",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "37dc5cddbd4ddade",
-        "order": 4,
-        "width": 4,
-        "height": 1,
-        "name": "Battery Voltage Max Day Text",
-        "label": "Battery V Max Today",
-        "format": "{{msg.payload}} ",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "#000000",
-        "x": 480,
-        "y": 1100,
-        "wires": []
-    },
-    {
-        "id": "41e42f62a24cade6",
-        "type": "ui_chart",
-        "z": "314b3b177408adbc",
-        "name": "Batt Current Chart",
-        "group": "2d2d553134001b92",
-        "order": 1,
-        "width": "6",
-        "height": "3",
-        "label": "Batt Current",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "dd HH:mm",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "0",
-        "ymax": "60",
-        "removeOlder": "7",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "86400",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000",
-            "#000000"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1230,
-        "y": 360,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "3ff7acb18123d360",
-        "type": "function",
-        "z": "314b3b177408adbc",
-        "name": "Stamp Last Successful Update",
-        "func": "// Validate payload as numeric\nlet val = Number(msg.payload);\nif (isNaN(val)) {\n    node.status({fill:\"red\", shape:\"ring\", text:\"invalid payload\"});\n    return null;\n}\n\nlet now = new Date();\nlet nowIso = now.toISOString();\nlet nowMs = now.getTime();\nlet sourceTopic = msg.topic || \"\";\n\n// Save to flow context\nflow.set(\"last_successful_mqtt_update_iso\", nowIso);\nflow.set(\"last_successful_mqtt_update_ms\", nowMs);\nflow.set(\"last_successful_mqtt_value\", val);\nflow.set(\"last_successful_mqtt_topic\", sourceTopic);\n\nnode.status({fill:\"green\", shape:\"dot\", text:\"ok \" + val + \" @ \" + now.toLocaleTimeString()});\n\n// Output 1: original data for downstream processing\nlet dataMsg = RED.util.cloneMessage(msg);\ndataMsg.payload = val;\ndataMsg.lastUpdateIso = nowIso;\ndataMsg.lastUpdateMs = nowMs;\n\n// Output 2: simple MQTT timestamp topic\nlet tsMsg = {\n    topic: \"solar/controller2/status/last_update\",\n    payload: nowIso,\n    retain: true\n};\n\n// Output 3: rich JSON status topic\nlet jsonMsg = {\n    topic: \"solar/controller2/status\",\n    payload: {\n        last_update_iso: nowIso,\n        last_update_ms: nowMs,\n        last_value: val,\n        source_topic: sourceTopic\n    },\n    retain: true\n};\n\n// Output 4: dashboard text for last update display\nlet uiLastUpdateMsg = {\n    payload: \"Last successful update: \" + now.toLocaleString()\n};\n\nreturn [dataMsg, tsMsg, jsonMsg, uiLastUpdateMsg];",
-        "outputs": 4,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 400,
-        "y": 1180,
-        "wires": [
-            [
-                "52964b8da0234cd0"
-            ],
-            [
-                "97e0596d5673d291"
-            ],
-            [
-                "ea9f4a7af7239b48"
-            ],
-            [
-                "4d01a147be291ab2"
-            ]
-        ]
-    },
-    {
-        "id": "97e0596d5673d291",
-        "type": "mqtt out",
-        "z": "314b3b177408adbc",
-        "name": "Publish Last Update Timestamp",
-        "topic": "",
-        "qos": "",
-        "retain": "",
-        "respTopic": "",
-        "contentType": "",
-        "userProps": "",
-        "correl": "",
-        "expiry": "",
-        "broker": "8f416fdeb22e2a86",
-        "x": 790,
-        "y": 1200,
-        "wires": []
-    },
-    {
-        "id": "ea9f4a7af7239b48",
-        "type": "mqtt out",
-        "z": "314b3b177408adbc",
-        "name": "Publish Rich Status JSON",
-        "topic": "",
-        "qos": "",
-        "retain": "",
-        "respTopic": "",
-        "contentType": "",
-        "userProps": "",
-        "correl": "",
-        "expiry": "",
-        "broker": "8f416fdeb22e2a86",
-        "x": 780,
-        "y": 1260,
-        "wires": []
-    },
-    {
-        "id": "4d01a147be291ab2",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "63d450bd9c85e1f0",
-        "order": 1,
-        "width": 12,
-        "height": 1,
-        "name": "Last Update Text",
-        "label": "MQTT Last Update",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "",
-        "x": 760,
-        "y": 1320,
-        "wires": []
-    },
-    {
-        "id": "35de4e4ef71a799b",
-        "type": "inject",
-        "z": "314b3b177408adbc",
-        "name": "Every 10 Seconds",
-        "props": [
-            {
-                "p": "payload"
-            }
-        ],
-        "repeat": "10",
-        "crontab": "",
-        "once": true,
-        "onceDelay": "2",
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 130,
-        "y": 1400,
-        "wires": [
-            [
-                "fdfe2d6c6d52aa45"
-            ]
-        ]
-    },
-    {
-        "id": "fdfe2d6c6d52aa45",
-        "type": "function",
-        "z": "314b3b177408adbc",
-        "name": "Compute Age / Stale Status",
-        "func": "let lastMs = flow.get(\"last_successful_mqtt_update_ms\");\nlet lastIso = flow.get(\"last_successful_mqtt_update_iso\");\nlet lastVal = flow.get(\"last_successful_mqtt_value\");\n\nif (!lastMs) {\n    return [\n        { payload: \"No successful update yet\" },\n        { payload: \"UNKNOWN\" },\n        { payload: { stale: true, age_seconds: null, message: \"No successful update yet\" } }\n    ];\n}\n\nlet ageSec = Math.floor((Date.now() - lastMs) / 1000);\nlet staleThresholdSec = 60;\nlet isStale = ageSec > staleThresholdSec;\n\nlet ageText = \"Last data \" + ageSec + \" sec ago\";\nif (lastVal !== undefined) {\n    ageText += \" | value: \" + lastVal;\n}\n\nlet staleText = isStale ? \"STALE\" : \"OK\";\n\nlet json = {\n    stale: isStale,\n    age_seconds: ageSec,\n    last_update_iso: lastIso,\n    last_value: lastVal,\n    threshold_seconds: staleThresholdSec\n};\n\nreturn [\n    { payload: ageText },\n    { payload: staleText },\n    { payload: json }\n];",
-        "outputs": 3,
-        "noerr": 0,
-        "initialize": "",
-        "finalize": "",
-        "libs": [],
-        "x": 400,
-        "y": 1400,
-        "wires": [
-            [
-                "27805c034ff74b2b"
-            ],
-            [
-                "63100c053362012c"
-            ],
-            []
-        ]
-    },
-    {
-        "id": "27805c034ff74b2b",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "63d450bd9c85e1f0",
-        "order": 2,
-        "width": 12,
-        "height": 1,
-        "name": "Age Text",
-        "label": "Data Age",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "",
-        "x": 720,
-        "y": 1380,
-        "wires": []
-    },
-    {
-        "id": "63100c053362012c",
-        "type": "ui_text",
-        "z": "314b3b177408adbc",
-        "group": "63d450bd9c85e1f0",
-        "order": 3,
-        "width": 12,
-        "height": 1,
-        "name": "Stale Status",
-        "label": "Status",
-        "format": "{{msg.payload}}",
-        "layout": "row-spread",
-        "className": "",
-        "style": false,
-        "font": "",
-        "fontSize": "",
-        "color": "",
-        "x": 710,
-        "y": 1420,
-        "wires": []
-    },
-    {
-        "id": "52964b8da0234cd0",
-        "type": "link out",
-        "z": "314b3b177408adbc",
-        "name": "To existing processing",
-        "mode": "link",
-        "links": [],
-        "x": 745,
-        "y": 1160,
-        "wires": []
-    },
-    {
-        "id": "b5edfc06697720f3",
-        "type": "link out",
-        "z": "314b3b177408adbc",
-        "name": "PV Voltage",
-        "mode": "link",
-        "links": [
-            "77978d416ea77033"
-        ],
-        "x": 235,
-        "y": 40,
-        "wires": []
-    },
-    {
-        "id": "77978d416ea77033",
-        "type": "link in",
-        "z": "314b3b177408adbc",
-        "name": "PV Voltage",
-        "links": [
-            "b5edfc06697720f3"
-        ],
-        "x": 125,
-        "y": 1180,
-        "wires": [
-            [
-                "3ff7acb18123d360"
-            ]
-        ]
-    },
-    {
-        "id": "c7dd2839537522c9",
-        "type": "mqtt-broker",
-        "name": "",
-        "broker": "localhost",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willPayload": "",
-        "willMsg": {},
-        "userProps": "",
-        "sessionExpiry": ""
-    },
-    {
-        "id": "788493884a649b4c",
-        "type": "ui_group",
-        "name": "Gauges",
-        "tab": "392b414e82175004",
-        "order": 2,
-        "disp": true,
-        "width": "20",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "37dc5cddbd4ddade",
-        "type": "ui_group",
-        "name": "Live Status",
-        "tab": "392b414e82175004",
-        "order": 1,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "2d2d553134001b92",
-        "type": "ui_group",
-        "name": "Charts",
-        "tab": "392b414e82175004",
-        "order": 3,
-        "disp": true,
-        "width": "18",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "8f416fdeb22e2a86",
-        "type": "mqtt-broker",
-        "name": "Local MQTT",
-        "broker": "192.168.50.8",
-        "port": "1883",
-        "clientid": "",
-        "autoConnect": true,
-        "usetls": false,
-        "protocolVersion": "4",
-        "keepalive": "60",
-        "cleansession": true,
-        "birthTopic": "",
-        "birthQos": "0",
-        "birthRetain": "false",
-        "birthPayload": "",
-        "birthMsg": {},
-        "closeTopic": "",
-        "closeQos": "0",
-        "closeRetain": "false",
-        "closePayload": "",
-        "closeMsg": {},
-        "willTopic": "",
-        "willQos": "0",
-        "willRetain": "false",
-        "willPayload": "",
-        "willMsg": {},
-        "sessionExpiry": ""
-    },
-    {
-        "id": "63d450bd9c85e1f0",
-        "type": "ui_group",
-        "name": "SC2 Upate Status",
-        "tab": "263d65cadbdc4d91",
-        "order": 5,
-        "disp": true,
-        "width": "12",
-        "collapse": false,
-        "className": ""
-    },
-    {
-        "id": "392b414e82175004",
-        "type": "ui_tab",
-        "name": "Solar SC2",
-        "icon": "dashboard",
-        "order": 40,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "263d65cadbdc4d91",
-        "type": "ui_tab",
-        "name": "Solar SC2",
-        "icon": "dashboard",
-        "order": 40,
-        "disabled": false,
-        "hidden": false
-    },
-    {
-        "id": "8d5717f8c1f92c7d",
-        "type": "global-config",
-        "env": [],
-        "modules": {
-            "node-red-dashboard": "3.6.6"
-        }
-    }
+  {
+    "id": "sc2demo-flow",
+    "type": "tab",
+    "label": "PV-Mon v2 demo",
+    "disabled": false,
+    "info": "Read-only demo. Default simulation, optional live MQTT."
+  },
+  {
+    "id": "sc2demo-tab",
+    "type": "ui_tab",
+    "name": "PV-Mon v2",
+    "icon": "wb_sunny",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "state",
+    "type": "ui_group",
+    "name": "Source and freshness",
+    "tab": "sc2demo-tab",
+    "order": 1,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "gauges",
+    "type": "ui_group",
+    "name": "Live gauges",
+    "tab": "sc2demo-tab",
+    "order": 2,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "status",
+    "type": "ui_group",
+    "name": "Live readings and energy",
+    "tab": "sc2demo-tab",
+    "order": 3,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "charts",
+    "type": "ui_group",
+    "name": "Rolling seven-day charts",
+    "tab": "sc2demo-tab",
+    "order": 4,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "sc2demo-broker",
+    "type": "mqtt-broker",
+    "name": "Optional live broker",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": ""
+  },
+  {
+    "id": "g0",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "PV voltage",
+    "title": "PV voltage",
+    "label": "V",
+    "order": 1,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": "50",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "t0",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "PV voltage",
+    "label": "PV voltage",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "g1",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "Battery voltage",
+    "title": "Battery voltage",
+    "label": "V",
+    "order": 2,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 10,
+    "max": "15",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "t1",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Battery voltage",
+    "label": "Battery voltage",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "g2",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "Charge current",
+    "title": "Charge current",
+    "label": "A",
+    "order": 3,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": "30",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "t2",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Charge current",
+    "label": "Charge current",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "g3",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "Estimated SOC",
+    "title": "Estimated SOC",
+    "label": "%",
+    "order": 4,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": "100",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "t3",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Estimated SOC",
+    "label": "Estimated SOC",
+    "order": 4,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "g4",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "Battery charging power",
+    "title": "Battery charging power",
+    "label": "W",
+    "order": 5,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": "500",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "t4",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Battery charging power",
+    "label": "Battery charging power",
+    "order": 5,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "g5",
+    "type": "ui_gauge",
+    "z": "sc2demo-flow",
+    "group": "gauges",
+    "name": "Controller temperature",
+    "title": "Controller temperature",
+    "label": "\u00b0F",
+    "order": 6,
+    "width": 4,
+    "height": 3,
+    "gtype": "gage",
+    "format": "{{value | number:1}}",
+    "min": 0,
+    "max": "120",
+    "colors": [
+      "#228b22",
+      "#228b22",
+      "#228b22"
+    ],
+    "seg1": "",
+    "seg2": "",
+    "diff": false,
+    "className": "",
+    "x": 850,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "t5",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Controller temperature",
+    "label": "Controller temperature",
+    "order": 6,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1080,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "c0",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "PV voltage",
+    "label": "PV voltage (V)",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "50",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 360,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c1",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "Battery voltage",
+    "label": "Battery voltage (V)",
+    "order": 2,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "10",
+    "ymax": "15",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 400,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "Charge current",
+    "label": "Charge current (A)",
+    "order": 3,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "30",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c3",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "Estimated SOC",
+    "label": "Estimated SOC (%)",
+    "order": 4,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c4",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "Battery charging power",
+    "label": "Battery charging power (W)",
+    "order": 5,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "500",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 520,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c5",
+    "type": "ui_chart",
+    "z": "sc2demo-flow",
+    "group": "charts",
+    "name": "Controller temperature",
+    "label": "Controller temperature (\u00b0F)",
+    "order": 6,
+    "width": 6,
+    "height": 4,
+    "chartType": "line",
+    "legend": "true",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Waiting for data",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "120",
+    "removeOlder": "7",
+    "removeOlderPoints": "10080",
+    "removeOlderUnit": "86400",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2681b8",
+      "#ff7f0e",
+      "#2ca02c"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "x": 850,
+    "y": 560,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "s0",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "state",
+    "name": "Source",
+    "label": "Source",
+    "order": 2,
+    "width": 12,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "s1",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "state",
+    "name": "Data freshness",
+    "label": "Data freshness",
+    "order": 3,
+    "width": 12,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "s2",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "state",
+    "name": "Last valid update",
+    "label": "Last valid update",
+    "order": 4,
+    "width": 12,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 440,
+    "wires": []
+  },
+  {
+    "id": "s3",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "state",
+    "name": "Data age",
+    "label": "Data age",
+    "order": 5,
+    "width": 12,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "s4",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Charging state",
+    "label": "Charging state",
+    "order": 7,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 520,
+    "wires": []
+  },
+  {
+    "id": "s5",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Daily energy (kWh)",
+    "label": "Daily energy (kWh)",
+    "order": 8,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 560,
+    "wires": []
+  },
+  {
+    "id": "s6",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Cumulative counter (kWh, inferred)",
+    "label": "Cumulative counter (kWh, inferred)",
+    "order": 9,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "s7",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Battery min / max today",
+    "label": "Battery min / max today",
+    "order": 10,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "mode",
+    "type": "ui_dropdown",
+    "z": "sc2demo-flow",
+    "group": "state",
+    "name": "Data source",
+    "label": "Data source",
+    "order": 1,
+    "width": 12,
+    "height": 1,
+    "passthru": true,
+    "multiple": false,
+    "options": [
+      {
+        "label": "Simulate day",
+        "value": "day",
+        "type": "str"
+      },
+      {
+        "label": "Simulate night",
+        "value": "night",
+        "type": "str"
+      },
+      {
+        "label": "Simulate stale",
+        "value": "stale",
+        "type": "str"
+      },
+      {
+        "label": "Live MQTT",
+        "value": "live",
+        "type": "str"
+      }
+    ],
+    "payload": "",
+    "topic": "mode",
+    "topicType": "str",
+    "className": "",
+    "x": 160,
+    "y": 120,
+    "wires": [
+      [
+        "normalize"
+      ]
+    ]
+  },
+  {
+    "id": "tick",
+    "type": "inject",
+    "z": "sc2demo-flow",
+    "name": "Demo heartbeat",
+    "props": [
+      {
+        "p": "topic",
+        "v": "tick",
+        "vt": "str"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "tick",
+    "x": 160,
+    "y": 180,
+    "wires": [
+      [
+        "normalize"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt",
+    "type": "mqtt in",
+    "z": "sc2demo-flow",
+    "name": "Optional live aggregate",
+    "topic": "solar/controller2",
+    "qos": "0",
+    "datatype": "auto-detect",
+    "broker": "sc2demo-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 240,
+    "wires": [
+      [
+        "normalize"
+      ]
+    ]
+  },
+  {
+    "id": "normalize",
+    "type": "function",
+    "z": "sc2demo-flow",
+    "name": "Validate and route aggregate",
+    "func": "const keys=['pv_voltage','battery_voltage','battery_current','battery_pct','battery_power_w','temperature_f'];\nconst units=['V','V','A','%','W','\u00b0F'];\nconst num=v=>v===null||v===undefined||v===''||typeof v==='boolean'?null:Number.isFinite(Number(v))?Number(v):null;\nlet mode=context.get('mode')||'day';\nlet sample=context.get('live');\nif(msg.topic==='mode'){if(!['day','night','stale','live'].includes(msg.payload))return null; mode=msg.payload;context.set('mode',mode);}\nelse if(msg.topic!=='tick') {let p=msg.payload;try{if(typeof p==='string'||Buffer.isBuffer(p))p=JSON.parse(p.toString());}catch(e){return null;}if(!p||typeof p!=='object'||Array.isArray(p))return null;context.set('live',p);sample=p;if(mode!=='live')return null;}\nconst now=Date.now()/1000;\nif(mode!=='live'){\n let night=mode==='night', phase=Math.sin(now/25), a=night?0:Math.round((4.5+phase)*10)/10, b=night?13.2:13.5;\n sample={pv_voltage:night?.7:Math.round((28+phase)*10)/10,battery_voltage:b,battery_current:a,battery_pct:night?90:100,battery_power_w:Math.round(a*b*10)/10,temperature_f:night?50:70+phase*3,charging_active:night?0:1,solar_active:night?0:1,charging_stage:night?'idle':'bulk',daily_energy_kwh:.8,daily_charge_wh:812,daily_charge_ah:60.2,daily_peak_power_w:95,frames_valid:2020,checksum_errors:0,cumulative_energy_kwh:259.4,battery_voltage_min_day:13.1,battery_voltage_max_day:14.1,data_fresh:mode==='stale'?0:1,last_valid_frame_ts:mode==='stale'?now-90:now};\n}\nconst p=sample||{}, stamp=num(p.last_valid_frame_ts)??num(p.ts), age=stamp===null?null:now-stamp;\nconst fresh=age!==null&&age>=-5&&age<=15&&num(p.data_fresh)===1;\nconst out=Array(31).fill(null);const text=(i,v)=>out[i]={payload:v};\nconst v=k=>k==='temperature_f'?(num(p.temperature_f)??(num(p.temperature_c)===null?null:num(p.temperature_c)*1.8+32)):num(p[k]);\nlet last=context.get(mode==='live'?'chartLive':'chartSim')||0;const chart=fresh&&stamp>last&&stamp-last>=(mode==='live'?60:5);\nkeys.forEach((k,i)=>{let x=v(k);if(fresh&&x!==null){text(i*2,x);text(i*2+1,x.toFixed(1)+' '+units[i]);if(chart)out[12+i]={payload:x,topic:mode==='live'?'Live':'Simulation',timestamp:stamp*1000};}else text(i*2+1,'Unavailable');});\nif(chart)context.set(mode==='live'?'chartLive':'chartSim',stamp);\ntext(18,mode==='live'?'LIVE MQTT':'SIMULATION / '+mode.toUpperCase());\ntext(19,fresh?'FRESH':'STALE / waiting (gauges retain last valid values)');\ntext(20,stamp===null?'No valid sample':new Date(stamp*1000).toLocaleString());text(21,age===null?'Unknown':Math.max(0,Math.floor(age))+' s');\ntext(22,!fresh?'Unavailable':num(p.charging_active)===1?'Charging':num(p.solar_active)===1?'PV present / not charging':'Idle / not charging');\ntext(23,fresh&&num(p.daily_energy_kwh)!==null?String(p.daily_energy_kwh)+(num(p.daily_stats_partial)===1?' (partial)':''):'Unavailable');\ntext(24,fresh?(num(p.cumulative_energy_kwh)??'Unavailable'):'Unavailable');\ntext(25,fresh&&num(p.battery_voltage_min_day)!==null&&num(p.battery_voltage_max_day)!==null?p.battery_voltage_min_day+' / '+p.battery_voltage_max_day+' V':'Unavailable');\nconst extra=[[\"daily_charge_wh\", \" Wh\"], [\"daily_charge_ah\", \" Ah\"], [\"daily_peak_power_w\", \" W\"], [\"frames_valid\", \"\"], [\"checksum_errors\", \"\"]];extra.forEach(([k,u],i)=>{const x=num(p[k]);text(26+i,fresh&&x!==null?String(x)+u:'Unavailable');});\nnode.status({fill:fresh?'green':'yellow',shape:'dot',text:mode+' / '+(fresh?'fresh':'stale')});return out;",
+    "outputs": 31,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 180,
+    "wires": [
+      [
+        "g0"
+      ],
+      [
+        "t0"
+      ],
+      [
+        "g1"
+      ],
+      [
+        "t1"
+      ],
+      [
+        "g2"
+      ],
+      [
+        "t2"
+      ],
+      [
+        "g3"
+      ],
+      [
+        "t3"
+      ],
+      [
+        "g4"
+      ],
+      [
+        "t4"
+      ],
+      [
+        "g5"
+      ],
+      [
+        "t5"
+      ],
+      [
+        "c0"
+      ],
+      [
+        "c1"
+      ],
+      [
+        "c2"
+      ],
+      [
+        "c3"
+      ],
+      [
+        "c4"
+      ],
+      [
+        "c5"
+      ],
+      [
+        "s0"
+      ],
+      [
+        "s1"
+      ],
+      [
+        "s2"
+      ],
+      [
+        "s3"
+      ],
+      [
+        "s4"
+      ],
+      [
+        "s5"
+      ],
+      [
+        "s6"
+      ],
+      [
+        "s7"
+      ],
+      [
+        "release-extra-0"
+      ],
+      [
+        "release-extra-1"
+      ],
+      [
+        "release-extra-2"
+      ],
+      [
+        "release-extra-3"
+      ],
+      [
+        "release-extra-4"
+      ]
+    ]
+  },
+  {
+    "id": "diagnostics",
+    "type": "ui_group",
+    "name": "Protocol diagnostics",
+    "tab": "sc2demo-tab",
+    "order": 5,
+    "disp": true,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "release-extra-0",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Today integrated energy (Wh)",
+    "label": "Today integrated energy (Wh)",
+    "order": 30,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 1150,
+    "wires": []
+  },
+  {
+    "id": "release-extra-1",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Today charge (Ah)",
+    "label": "Today charge (Ah)",
+    "order": 31,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 1190,
+    "wires": []
+  },
+  {
+    "id": "release-extra-2",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "status",
+    "name": "Today peak power (W)",
+    "label": "Today peak power (W)",
+    "order": 32,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 1230,
+    "wires": []
+  },
+  {
+    "id": "release-extra-3",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "diagnostics",
+    "name": "Valid frames",
+    "label": "Valid frames",
+    "order": 33,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 1270,
+    "wires": []
+  },
+  {
+    "id": "release-extra-4",
+    "type": "ui_text",
+    "z": "sc2demo-flow",
+    "group": "diagnostics",
+    "name": "Checksum failures",
+    "label": "Checksum failures",
+    "order": 34,
+    "width": 6,
+    "height": 1,
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 1100,
+    "y": 1310,
+    "wires": []
+  }
 ]

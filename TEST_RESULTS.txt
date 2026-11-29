@@ -1,0 +1,25 @@
+test_midnight (__main__.Tests.test_midnight) ... ok
+test_replay (__main__.Tests.test_replay) ... ok
+test_resync (__main__.Tests.test_resync) ... ok
+test_rollover (__main__.Tests.test_rollover) ... ok
+test_stats (__main__.Tests.test_stats) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.060s
+
+OK
+{
+  "captures": 17,
+  "frames_valid": 2020,
+  "empty_frames": 1011,
+  "live_frames": 1009,
+  "trailing_bytes": 0,
+  "energy_min": 258.4,
+  "energy_max": 259.4,
+  "flags": {
+    "(1, 1)": 198,
+    "(0, 0)": 811
+  }
+}
+PASS: daytime, nighttime, stale, live MQTT, malformed JSON, chart gating, flow references, read-only
+PASS: energy and diagnostics, separate live/simulation chart clocks
