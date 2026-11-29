@@ -1,2 +1,10 @@
 *-cache
 *bak
+# Local development and macOS files
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.demo-user/
+.demo-node-red/

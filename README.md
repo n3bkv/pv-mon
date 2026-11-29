@@ -1,199 +1,80 @@
-# PV-Mon: OOYCYOO RS485 to MQTT bridge
+# PV-Mon v2.0.0 | OOYCYOO RS485 monitoring
 
-**v2 development preview** | Python 3.9+ | Raspberry Pi/Linux | MIT
+Standalone, read-only monitoring and evaluation of the OOYCYOO 32-byte RS485 protocol and a classic Node-RED demo dashboard. No Grafana, InfluxDB or global Node-RED changes. The default source is simulated telemetry. No controller hardware or MQTT broker is required for simulation.
 
-Passive monitoring of the LCD/controller RS485 bus. No serial writes. The 32-byte parser replaces the previous 24-byte assumption and validates every frame. Tested original installation: 12 V LiFePO4 only. Other system voltages and battery chemistries are not yet validated.
+![Mac-tested demo, before the additional energy and diagnostic readouts](docs/dashboard-live.png)
 
-- Distinguishes empty frames from actual nighttime telemetry.
-- Publishes aggregate JSON, legacy leaf topics, availability and freshness.
-- Tracks daily counter increments, charge Ah/Wh, peak power and voltage extrema in SQLite.
-- Retains raw captures for seven calendar days when enabled.
-- Recovers from serial and MQTT disconnections.
+See [protocol documentation](docs/OOYCYOO_PROTOCOL.md) and [changelog](CHANGELOG.md).
 
-See [protocol documentation](docs/OOYCYOO_PROTOCOL.md) for offsets, observed examples and unresolved fields.
+## 1. Start on macOS
 
-## Hardware
+Install Node.js 22 LTS (with npm) if not already available. Python 3.9+ is needed only for the offline capture tests and optional serial bridge. Extract the archive and run from Terminal:
 
-The matching OOYCYOO LCD display must be connected to generate the observed traffic. Passively tap the RS485 pair in parallel using an appropriate USB-RS485 adapter. In the tested cable the green wire was A and blue was B; verify the pinout on your particular cable before connecting. Do not connect power pins to the adapter or insert the adapter in series. Use appropriate isolation and avoid adding bus termination unnecessarily. Never transmit commands.
-
-## Installation
-
-```bash
-git clone https://github.com/n3bkv/pv-mon.git
-cd pv-mon
-git switch feature/ooycyoo-v2
-python3 -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-python -m unittest discover -s tests -v
+```sh
+cd ~/Downloads/PV-Mon-v2.0.0
+bash start-demo.sh
 ```
 
-Ensure the service user has permission to read the serial device (typically via dialout). Configure the environment before running:
+The first launch installs Node-RED and the classic Dashboard package locally using npm (internet access required). It listens only on localhost, port 1885 by default. Keep the Terminal open.
 
-```bash
-export SOLAR_SERIAL_PORT=/dev/ttyUSB0
-export SOLAR_MQTT_HOST=localhost
-export SOLAR_TOPIC=solar/controller
-export SOLAR_TIMEZONE=UTC
-export SOLAR_STATE_DIR="$HOME/solar_v2"
+- Dashboard: http://127.0.0.1:1885/ui/
+- Flow editor: http://127.0.0.1:1885/
+- Stop: Ctrl-C
+
+If port 1885 is in use: `PV_MON_PORT=1886 bash start-demo.sh`.
+
+The launcher preserves the isolated `.demo-node-red/flows.json` on subsequent launches. To restore the supplied demo, stop Node-RED, back up that file and copy `node-red-solar.json` over it. Your usual `~/.node-red` is not modified.
+
+## 2. Test the dashboard
+
+The data source selector offers four modes:
+
+- Simulate day: realistic nonzero charging current, voltage and battery-side power.
+- Simulate night: 0.7 V PV, 0 A charging current, 13.2 V battery and fresh telemetry.
+- Simulate stale: unavailable live text values, stale warning and no new chart points. Classic gauges retain their last valid values, explicitly indicated by the warning.
+- Live MQTT: uses aggregate JSON from a v2 bridge. It rejects stale or malformed payloads.
+
+The six gauges, numeric readouts and rolling charts mirror the original dashboard's scope. The final version adds integrated Wh, charge Ah, peak power and frame diagnostics. Simulation and live chart series are named separately. Charts are session-local and are not a historical database. Simulation samples chart approximately every five seconds; live samples chart at most once per minute. Data age is derived from the original bridge timestamp, not from the receipt time of a retained MQTT message.
+
+## 3. Run offline regression tests
+
+```sh
+bash test-demo.sh
+```
+
+These tests do not install packages or connect to hardware. The capture replay tests exercise 17 original recordings (2,020 valid frames), resynchronization, energy persistence, counter rollover and midnight rollover. The JavaScript tests exercise the flow's function logic and node references.
+
+## 4. Optional: use the live Raspberry Pi bridge
+
+In the isolated Node-RED editor, open the Optional live aggregate MQTT input. Edit its broker configuration to point to your existing MQTT broker, and set the topic to the running v2 bridge's aggregate topic (default in this demo: `solar/controller2`). Enter credentials in Node-RED if required. Deploy, then select Live MQTT on the dashboard. The demo subscribes only and publishes no MQTT messages. It may show a disconnected MQTT node in simulation mode if no local broker is running; this does not affect simulation.
+
+## 5. Optional: direct USB-RS485 on the Mac
+
+Only if a compatible controller/LCD bus is already safely wired for passive reading, stop any other reader and identify the Mac serial adapter with `ls /dev/cu.*`. Do not write to the controller. Install bridge dependencies in a local virtual environment:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+SOLAR_SERIAL_PORT=/dev/cu.usbserial-REPLACE \
+SOLAR_MQTT_HOST=localhost \
+SOLAR_TOPIC=solar/controller2 \
+SOLAR_STATE_DIR="$PWD/.bridge-state" \
 python solar_rs485_mqtt.py
 ```
 
-Optional variables: SOLAR_MQTT_PORT (1883), SOLAR_MQTT_CLIENT_ID (unique per instance), SOLAR_MQTT_USERNAME, SOLAR_MQTT_PASSWORD, SOLAR_AGG_SECONDS (5), SOLAR_LEAF_SECONDS (15), SOLAR_CAPTURE (1; set 0 to disable raw capture). MQTT is plain TCP; use a trusted network. Do not commit credentials. Set a local IANA timezone before starting a new stats database.
+A running MQTT broker is required for direct serial mode. The supplied bridge is based on the deployed SC2 implementation with portable environment defaults. It is not identical to the refactored GitHub development branch. It targets the tested 12 V LiFePO4 controller. Do not replace a production installation with this demo. Cumulative energy scale and charging stages remain inferred; SOC is estimated from voltage.
 
-## Migration
+## 6. Import into an existing Node-RED instance (alternative)
 
-Back up the existing bridge, service configuration and database. Stop the previous serial reader and any capture/restart jobs before testing. Deploy the whole checkout, not just the root script, because it imports the new driver and statistics module. Preserve the existing MQTT topic by setting SOLAR_TOPIC explicitly. For existing systemd deployments, point ExecStart to the Python interpreter and absolute path of the new checkout. Run as the existing unprivileged service user. Do not run the legacy and v2 bridges against the same serial port or MQTT topic simultaneously. Retain the previous checkout for rollback.
+Install `node-red-dashboard` 3.6.6 using Manage palette. Import `node-red-solar.json` via Menu > Import, configure the MQTT input as needed and deploy. The file is a JSON array, not a Grafana dashboard. Prefer the isolated launcher for testing so you avoid duplicate flow IDs in existing installations.
 
-## MQTT compatibility
+## Validation and limitations
 
-Aggregate JSON is retained at the configured base topic; individual scalar leaves update only when data is fresh. Check data_fresh and last_valid_frame_ts before consuming retained data. availability indicates MQTT bridge connectivity, not serial health. status active means fresh telemetry even at night; charging_active is the charging indication. Stale aggregates explicitly indicate data_fresh=0; historical leaves can remain retained.
+Python capture tests and standalone Node.js function tests passed during packaging. The previous demo was successfully launched on macOS and verified against live MQTT. The enhanced final ZIP was tested offline; its browser rendering and Raspberry Pi installation have not been retested. The capture archive contains only raw frame bytes with generic filenames; original timestamps and discovery metadata are excluded. This ZIP is a standalone release asset; creating it does not merge or tag the GitHub repository.
 
-energy_total_kwh preserves the old fixed-field interpretation for compatibility. cumulative_energy_kwh is the inferred hardware counter; daily_energy_kwh is persisted counter increments, not a lifetime meter. Daily and rolling partial flags indicate incomplete coverage. SOC and charging stage are estimates. battery_power_w is battery-side charging power. Legacy PV power and efficiency estimates are explicitly invalid as physical measurements (pv_estimates_valid=0). No PV input current is available.
+## 7. Raspberry Pi deployment
 
-The existing node-red-solar.json is a legacy dashboard. Updated portable dashboards and the installer are pending review; do not import Grafana JSON into Node-RED.
+See [Raspberry Pi installation and rollback](docs/RASPBERRY_PI.md). Set `SOLAR_TIMEZONE` to your local IANA timezone before creating the database (default UTC). Optional MQTT username/password environment variables are supported. Keep credentials outside version control.
 
-## Validation status
-
-The original SC2 v2 deployment package passed offline replay of 17 captures (2,020 frames) and five statistics/parser regression tests. This branch ports that implementation and adds representative-frame tests. The refactored branch requires its own live and CI validation before stable release.
-
-## License and credits
-
-MIT. Based on the upstream PV monitoring project and community reverse engineering of OOYCYOO controllers.
-
----
-
-# Monitor Photovoltaic (PV) System with LiFePO4 Batteries
-
-Measure:
-1. LiFePo4 cell and block voltage
-2. Current and voltage from solar panel strings
-3. 230 V output current 
-4. 230 V fallback current
-
-![Setup](https://github.com/ma-ha/pv-mon/blob/main/iot-setup.svg) 
-
-
-Send data via WiFi to local "IoT Server" and make data accessible in InfluxDB.
-
-_STATUS: WIP, partially tested_
-
-LiFePO4 (aka LFP) batteries are known as safe and the voltages may not be dangerous for humans.
-
-**BUT ... WARNING: LFP batteries contain a lot of Energy! Shorts can cause enormous sparks, melt metal and cause fire.**
-
-Check your circuits twice for shorts (soldering problems)! 
-Be careful touching the circuit with metal tools (e.g. multimeter tips).
-Put the circuit in a safe enclosure!
-
-
-# Sensor Device
-
-The device measures up to 16 voltages and sends them to the IoT Server. 
-
-Hardware is cheap and simple, based on:
-- an ESP8266 "D1 Mini" controller with WIFI
-- a CD74HC4067 as 16 channel (or 74HC4051 as 8 channel) multiplexer board
-- Pololu D36V6F3 Step-Down Voltage Regulator for 3.3 V supply
-
-The sensor is designed to connect via a "8s JST XH " y-splitter cable between the
-battery and the BMS. 
-Alternatively connect Pin1 to "minus", Pin2 to the plus of 1st cell, Pin3 to the plus of 2nd cell and so on.
-
-![Sensor PCB](https://github.com/ma-ha/pv-mon/blob/main/sensor16ADC/Sensor-PCB.png) 
-
-## Sensor Firmware
-
-To upload the [firmware](sensor16ADC/bat-mon-firmware/bat-mon-firmware.ino) 
-to the "D1 Mini" via the Arduino IDE, you must 
-add `http://arduino.esp8266.com/stable/package_esp8266com_index.json` as 
-"Additiona Boards Manager URLs" in the "File" > "Settings" menu. 
-Then install the newest version in "Tools" > "Board" > "Board Manager" the "esp8266".
-For me the "NodeMCU v0.9" board works fine.
-
-Then just 
-- connect the D1 Mini via USB 
-- double click the [bat-mon-firmware.ino](sensor16ADC/bat-mon-firmware/bat-mon-firmware.ino) 
-  to oben it in the Arduino IDE and 
-- click the "Upload" button to compile the code and program the module
-
-The sensor will read out the voltages once per minute and send them to the "IoT API Server".
-
-WARNING: If you use the Arduino IDE for NodeMCU, you will overwrite the LUA SDK. 
-If you want back the Lua SDK, use the “flasher” to re-install the firmware. 
-You can download the flasher from their Github page https://github.com/nodemcu/nodemcu-flasher.
-
-# Server Set Up
-
-The "server" (a PC is ok) need to run an "[IoT API Server](iot-api-server/app.js)", 
-where the sensors post readings data and an InfluxDB to store and analyze the data.
-
-To make things as easy, I recommend to run the server and the DB as Docker containers.
-
-## InfluxDB
-
-The Influx DB stores the sensor data as timelines. 
-You can query data and show data as graphs on dashboards using your browser.
-
-Prepare a folders for DB, e.g. 
-
-    mkdir ~/influxdb2
-    cd ~/influxdb2
-    mkdir db
-    mkdir config
-    export DB_DIR=$PWD
-
-Start InfluxDB docker server:
-
-    docker run -p 8086:8086 -d --restart=always --name influxdb \
-      -v $DB_DIR/db:/var/lib/influxdb2 \
-      -v $DB_DIR/config:/etc/influxdb2 \
-      -e DOCKER_INFLUXDB_INIT_USERNAME=mysuerpadmin \
-      -e DOCKER_INFLUXDB_INIT_PASSWORD=mysuerpadminpassord \
-      -e DOCKER_INFLUXDB_INIT_ORG=my-org \
-      -e DOCKER_INFLUXDB_INIT_BUCKET=pv \
-      influxdb:2.1-alpine
-
-Open http://localhost:8086 in your browser and finalize the set up.
-
-Finally create or copy an API token for the API server, via "Data" manu and "API Tokens" tab.
-
-## IoT API Server 
-
-The "[API Server](iot-api-server/app.js)" is a tiny JS app and listens on 8899.
-
-Devices can post JSON data to the endpoint 
-`http:/server-ip:8899/<bucket>/<data-type>?key=<api-key>`
-
-JSON data is e.g.:
-
-    { src: 'Bat1_7', fld: 'U', val: 0.06 }
-
-## Start on Console
-
-Put the InfluxDB API key into the two YAML files in the `iot-api-server/config/` dir.
-
-If you modify the `API_KEY`, don't forget to chage that also in the `bat-mon-firmware.ino`.
-
-To start the server on the console for testing, execute:
-
-    cd iot-api-server
-    npm install
-    export NODE_ENV=DEV
-    node app.js
-
-To send some test data execute: `mocha test/testPostApiSvr.js`
-
-## Run as Docker Server
-
-Build and install the IoT API Server:
-
-    cd iot-api-server
-    docker build -t mh/iot-api-server . 
-    docker rm iot-api-server
-    docker run -d -e NODE_ENV=MAIN --link influxdb:influxdb  -p 8899:8899  --name iot-api-server  mh/iot-api-server
-
-To send some test data execute (require `npm install -g mocha` once): 
-
-    export NODE_ENV=DEV
-    mocha test/testPostApiSvr.js
+MIT license. Original PV monitoring project copyright (c) 2022 ma-ha.
